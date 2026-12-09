@@ -79,9 +79,9 @@
                 OpenPaneLength="240"
                 PaneBackground="{StaticResource SidebarBrush}"> <!-- Refer to Application.Resources -->
 
+        <!-- ========== SIDEBAR ========== -->
         <SplitView.Pane>
 
-            <!-- TEMPORARY -->
             <ListBox    Classes="sidebar"
                         ItemsSource="{Binding SidebarEntries}"
                         SelectedItem="{Binding SelectedEntry}">
@@ -106,65 +106,77 @@
 
         </SplitView.Pane>
 
+        <!-- ========== MAIN CONTENT ========== -->
         <Grid RowDefinitions="52,*" Background="{StaticResource ContentBrush}">
 
             <TextBlock Grid.Row="0" Background="Blue" />
 
+            <!-- ========== TOOLBAR (and drag ) ========== -->
             <Grid x:Name="Toolbar" ColumnDefinitions="Auto,*,Auto,Auto,Auto" Background="Black" />
 
-            <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
-                <ItemsControl ItemsSource="{Binding Cards}" Margin="16,4,16,16">
+            <ContentControl Grid.Row="1" Content="{Binding CurrentPage}">
+                <ContentControl.DataTemplates>
+                    <DataTemplate DataType="vm:HomePageViewModel">
+                        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                            <ItemsControl ItemsSource="{Binding Cards}">
 
-                    <!-- ItemsPanel Placement controlled by WrapPanel-->
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <WrapPanel ItemWidth="220" ItemHeight="220" HorizontalAlignment="Center" />
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
+                                <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                                    <ItemsControl ItemsSource="{Binding Cards}" Margin="16,4,16,16">
 
-                    <!-- ItemsPanel visuals -->
-                    <ItemsControl.DataTemplates>
+                                        <!-- ItemsPanel Placement controlled by WrapPanel-->
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel ItemWidth="220" ItemHeight="220" HorizontalAlignment="Center" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
 
-                        <DataTemplate DataType="vm:NewCharacterCard">
-                            <Button Classes="tile" Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).CreateCharacterCommand}">
-                                <Grid>
-                                    <Rectangle  Classes="newOutline"
-                                                Stroke="{StaticResource MutedTextBrush}" StrokeThickness="2"
-                                                StrokeDashArray="4,3" RadiusX="12" RadiusY="12" />
+                                        <!-- ItemsPanel visuals -->
+                                        <ItemsControl.DataTemplates>
 
-                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
-                                        <PathIcon   Classes="newIcon" Width="28" Height="28" HorizontalAlignment="Center"
-                                                    Data="M11,4 H13 V11 H20 V13 H13 V20 H11 V13 H4 V11 H11 Z" />
-                                        <TextBlock Text="New Character" Classes="muted" FontSize="13" />
-                                    </StackPanel>
-                                </Grid>
-                            </Button>
-                        </DataTemplate>
+                                            <DataTemplate DataType="vm:NewCharacterCard">
+                                                <Button Classes="tile" Command="{Binding $parent[ItemsControl].((vm:HomePageViewModel)DataContext).CreateCharacterCommand}">
+                                                    <Grid>
+                                                        <Rectangle  Classes="newOutline"
+                                                                    Stroke="{StaticResource MutedTextBrush}" StrokeThickness="2"
+                                                                    StrokeDashArray="4,3" RadiusX="12" RadiusY="12" />
 
-                        <DataTemplate DataType="vm:CharacterCard">
-                            <Button Classes="tile"
-                                    Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).OpenCharacterCommand}"
-                                    CommandParameter="{Binding}">
-                                <Border Classes="card">
-                                    <Grid RowDefinitions="*,Auto">
-                                        <TextBlock  Text="{Binding Initial}" FontSize="64" FontWeight="Bold" Opacity="0.25"
-                                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                        
-                                        <StackPanel Grid.Row="1">
-                                            <TextBlock  Text="{Binding Name}" FontWeight="SemiBold" FontSize="15"
-                                                        TextTrimming="CharacterEllipsis" />
-                                            
-                                            <TextBlock  Text="{Binding Summary}" Classes="muted" TextTrimming="CharacterEllipsis" />
-                                        </StackPanel>
-                                    </Grid>
-                                </Border>
-                            </Button>
-                        </DataTemplate>
+                                                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
+                                                            <PathIcon   Classes="newIcon" Width="28" Height="28" HorizontalAlignment="Center"
+                                                                        Data="M11,4 H13 V11 H20 V13 H13 V20 H11 V13 H4 V11 H11 Z" />
+                                                            <TextBlock Text="New Character" Classes="muted" FontSize="13" />
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Button>
+                                            </DataTemplate>
 
-                    </ItemsControl.DataTemplates>
-                </ItemsControl>
-            </ScrollViewer>
+                                            <DataTemplate DataType="vm:CharacterCard">
+                                                <Button Classes="tile"
+                                                        Command="{Binding $parent[ItemsControl].((vm:HomePageViewModel)DataContext).OpenCharacterCommand}"
+                                                        CommandParameter="{Binding}">
+                                                    <Border Classes="card">
+                                                        <Grid RowDefinitions="*,Auto">
+                                                            <TextBlock  Text="{Binding Initial}" FontSize="64" FontWeight="Bold" Opacity="0.25"
+                                                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                            
+                                                            <StackPanel Grid.Row="1">
+                                                                <TextBlock  Text="{Binding Name}" FontWeight="SemiBold" FontSize="15"
+                                                                            TextTrimming="CharacterEllipsis" />
+                                                                
+                                                                <TextBlock  Text="{Binding Summary}" Classes="muted" TextTrimming="CharacterEllipsis" />
+                                                            </StackPanel>
+                                                        </Grid>
+                                                    </Border>
+                                                </Button>
+                                            </DataTemplate>
 
+                                        </ItemsControl.DataTemplates>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DataTemplate>
+                </ContentControl.DataTemplates>
+            </ContentControl>
         </Grid>
 
     </SplitView>

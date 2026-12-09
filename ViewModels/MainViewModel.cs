@@ -8,6 +8,10 @@ using Polaris.Models;
 
 namespace Polaris.ViewModels;
 
+/// <summary>
+/// MainViewModel.cs <-- CurrentPage, Sidebar, navigation
+/// </summary>
+
 // ----------------- SIDEBAR -----------------
 
 public abstract class SidebarEntry
@@ -47,9 +51,14 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty] private bool _isSidebarOpen = true;
     [ObservableProperty] private SidebarEntry? _SelectedEntry;
     [ObservableProperty] private string _SearchText = "";
+    [ObservableProperty] private ViewModelBase _currentPage;
 
     public ObservableCollection<SidebarEntry> SidebarEntries {get;}
-    public ObservableCollection<CardBase> Cards { get; } = [ new NewCharacterCard()];
+
+    private void OpenBuilder(Character character)
+    {
+        CurrentPage = new BuilderPageViewModel(character);
+    }
 
     public MainViewModel()
     {
@@ -65,18 +74,8 @@ public partial class MainViewModel : ViewModelBase
         ];
         SelectedEntry = SidebarEntries[1];
 
-        Cards.Add(new CharacterCard(new Character { Name = "Vivek", Race = "Human", Level = 1, Class = "Warlock"}));
-        Cards.Add(new CharacterCard(new Character { Name = "Dylan", Race = "Drow", Level = 1, Class = "Ranger"}));
+        _currentPage = new HomePageViewModel(openBuilder: OpenBuilder);
     }
-
-    [RelayCommand]
-    private void CreateCharacter()
-    {
-        Cards.Insert(1, new CharacterCard(new Character()));
-    }
-
-    [RelayCommand]
-    private void OpenCharacter(CharacterCard card) {}
 }
 
 public static class Icons
