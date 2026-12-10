@@ -1,10 +1,26 @@
+using System;
+using CommunityToolkit.Mvvm.Input;
 using Polaris.Models;
-using Polaris.ViewModels;
+
+namespace Polaris.ViewModels;
+
+/// <summary>
+/// BuilderPageViewModel.cs <-- character builder (placeholder)
+/// </summary>
 
 public partial class BuilderPageViewModel : ViewModelBase
 {
-    public BuilderPageViewModel(Character character)
+    private readonly Action _goBack;
+
+    public Character Character { get; }
+
+    public string Title => string.IsNullOrEmpty(Character.Name) ? "New Character" : Character.Name;
+
+    public BuilderPageViewModel(Character character, Action goBack)
     {
-        
+        Character = character;
+        _goBack = goBack;
     }
+
+    [RelayCommand] private void GoBack() => _goBack();
 }

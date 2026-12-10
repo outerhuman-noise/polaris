@@ -55,9 +55,16 @@ public partial class MainViewModel : ViewModelBase
 
     public ObservableCollection<SidebarEntry> SidebarEntries {get;}
 
+    private readonly HomePageViewModel _homePage;
+
     private void OpenBuilder(Character character)
     {
-        CurrentPage = new BuilderPageViewModel(character);
+        CurrentPage = new BuilderPageViewModel(character, goBack: GoHome);
+    }
+
+    private void GoHome()
+    {
+        CurrentPage = _homePage;
     }
 
     public MainViewModel()
@@ -74,7 +81,8 @@ public partial class MainViewModel : ViewModelBase
         ];
         SelectedEntry = SidebarEntries[1];
 
-        _currentPage = new HomePageViewModel(openBuilder: OpenBuilder);
+        _homePage = new HomePageViewModel(openBuilder: OpenBuilder);
+        _currentPage = _homePage;
     }
 }
 
