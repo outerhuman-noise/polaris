@@ -5,6 +5,7 @@ using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Polaris.Models;
+using Polaris.Services;
 
 namespace Polaris.ViewModels;
 
@@ -56,10 +57,11 @@ public partial class MainViewModel : ViewModelBase
     public ObservableCollection<SidebarEntry> SidebarEntries {get;}
 
     private readonly HomePageViewModel _homePage;
+    private readonly ElementIndex _index;
 
     private void OpenBuilder(Character character)
     {
-        CurrentPage = new BuilderPageViewModel(character, goBack: GoHome);
+        CurrentPage = new BuilderPageViewModel(character, _index, goBack: GoHome);
     }
 
     private void GoHome()
@@ -67,8 +69,13 @@ public partial class MainViewModel : ViewModelBase
         CurrentPage = _homePage;
     }
 
-    public MainViewModel()
+    // Parameterless constructor for the XAML previewer (<Design.DataContext>): no content loaded
+    public MainViewModel() : this(new ElementIndex()) {}
+
+    public MainViewModel(ElementIndex index)
     {
+        _index = index;
+
         SidebarEntries =
         [
             new SidebarHeader("Play Area"),
